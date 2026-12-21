@@ -1,0 +1,16 @@
+name: Schedule diagnostic
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  heartbeat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - name: Confirm scheduled dispatch
+        run: echo "scheduled run executed"
